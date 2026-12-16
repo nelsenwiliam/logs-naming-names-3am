@@ -22,7 +22,9 @@ LINE = (
 
 
 def main() -> None:
+    # Gate guard: one line, 1-140 characters, never only whitespace.
     assert 1 <= len(LINE) <= 140, len(LINE)
+    assert "\n" not in LINE and LINE.strip() == LINE
     out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "entry.txt").write_text(LINE + "\n", encoding="utf-8")
